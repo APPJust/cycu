@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中原應外 AI 世代：π型覺醒</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* 設計初衷：採用深邃的靛藍色調（Indigo）象徵科技與智慧，
+           搭配暖白色背景（Off-white）營造人文與溫度的對比。
+        */
+
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FAFAFA;
+            color: #333333;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 比例 */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .nav-item.active {
+            background-color: #EEF2FF;
+            color: #4338CA;
+            border-right: 4px solid #4338CA;
+            font-weight: 700;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        section { display: none; }
+        section.active { display: block; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row h-screen overflow-hidden">
+
+    <!-- 手機版標題欄 -->
+    <header class="md:hidden bg-indigo-900 text-white p-4 shadow-md z-10 flex justify-between items-center">
+        <h1 class="text-xl font-bold tracking-wider">π型覺醒</h1>
+        <button id="mobileMenuBtn" class="text-2xl focus:outline-none">☰</button>
+    </header>
+
+    <!-- 側邊導覽列 -->
+    <nav id="sidebar" class="bg-white w-full md:w-72 shadow-xl z-20 absolute md:relative h-full transition-transform transform -translate-x-full md:translate-x-0 flex flex-col">
+        <div class="p-6 hidden md:block border-b border-gray-100">
+            <h1 class="text-2xl font-bold text-indigo-900 leading-tight">中原應外<br>AI 世代</h1>
+            <p class="text-sm text-gray-500 mt-2">互動專欄導覽面板</p>
+        </div>
+        <ul class="flex-1 overflow-y-auto py-4">
+            <li><button class="nav-btn nav-item active w-full text-left px-6 py-4 transition-colors hover:bg-gray-50" data-target="sec-intro">00. 作品與引言</button></li>
+            <li><button class="nav-btn nav-item w-full text-left px-6 py-4 transition-colors hover:bg-gray-50" data-target="sec-pi">01. 從文理分立到 π 型</button></li>
+            <li><button class="nav-btn nav-item w-full text-left px-6 py-4 transition-colors hover:bg-gray-50" data-target="sec-emergence">02. 相變與世界模型</button></li>
+            <li><button class="nav-btn nav-item w-full text-left px-6 py-4 transition-colors hover:bg-gray-50" data-target="sec-iteration">03. 無情淘汰平庸</button></li>
+            <li><button class="nav-btn nav-item w-full text-left px-6 py-4 transition-colors hover:bg-gray-50" data-target="sec-humanity">04. 人文對科技的駕馭</button></li>
+        </ul>
+        <div class="p-6 border-t border-gray-100 text-xs text-center text-gray-400 bg-gray-50/50">
+            <p class="uppercase tracking-widest mb-1 text-[10px] opacity-70">Credit</p>
+            <p class="text-gray-600 font-medium text-sm italic">Music & Lyrics by AI & CWLee</p>
+        </div>
+    </nav>
+
+    <!-- 主要內容區 -->
+    <main class="flex-1 overflow-y-auto p-6 md:p-12 relative bg-[#f9f9f7]">
+        
+        <!-- Section 0: 引言與影片 -->
+        <section id="sec-intro" class="active fade-in max-w-4xl mx-auto mt-4">
+            <div class="mb-8 text-center">
+                <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">《中原應外AI世代：π型覺醒》</h2>
+                <div class="w-24 h-1 bg-indigo-600 mx-auto rounded-full"></div>
+            </div>
+            
+            <!-- 更新後的影片嵌入資訊：使用 youtube-nocookie 避免 153 錯誤 -->
+            <div class="mb-10">
+                <div class="video-container">
+                    <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0LPwYD5vKSk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+                <div class="mt-4 flex flex-col md:flex-row justify-center items-center gap-4">
+                    <p class="text-sm text-gray-500 italic">若影片無法播放，請點擊：</p>
+                    <a href="https://www.youtube.com/watch?v=0LPwYD5vKSk" target="_blank" class="text-indigo-600 font-bold hover:underline flex items-center gap-1">
+                        ➜ 前往 YouTube 觀看影片
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 mb-8">
+                <p class="text-lg text-gray-700 leading-relaxed mb-4 font-medium text-indigo-900">
+                    「當寫程式變成了 Vibe Coding，懂語言、懂邏輯、懂人性的應外人，將從單純的語言使用者，蛻變為系統設計者。」
+                </p>
+                <p class="text-base text-gray-600 leading-relaxed">
+                    在人工智慧狂飆的今天，這首作品不僅是旋律，更是一場華麗的人文反攻。本導航面板將引導您拆解作品中的科技隱喻，了解應外系學生的絕對優勢。
+                </p>
+            </div>
+            <button onclick="switchSection('sec-pi')" class="bg-indigo-600 text-white px-8 py-3 rounded-full font-medium shadow-lg hover:bg-indigo-700 transition transform hover:-translate-y-1 block mx-auto">
+                開始深度分析 ➜
+            </button>
+        </section>
+
+        <!-- Section 1: π型人才 -->
+        <section id="sec-pi" class="fade-in max-w-4xl mx-auto mt-4">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 border-b pb-2">01. 從文理分立到「π型覺醒」</h2>
+            <p class="text-lg text-gray-600 mb-8">
+                <strong>導讀：</strong> 本區塊旨在闡述應外系學生的核心優勢。英文已成為當今最強大的程式語言。透過下方互動卡片，了解語意學如何成為駕馭 AI 的王牌。
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition cursor-pointer group">
+                    <div class="text-4xl mb-4 text-amber-500 group-hover:scale-110 transition transform">📖</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">語意學的深厚底蘊</h3>
+                    <p class="text-gray-600 text-sm">應外系學生的第一隻腳。在 AI 時代，精準傳達意義、建構邏輯的自然語言描述能力，比死背代碼更重要。</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition cursor-pointer group">
+                    <div class="text-4xl mb-4 text-blue-500 group-hover:scale-110 transition transform">⚙️</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">AI 算力與技術駕馭</h3>
+                    <p class="text-gray-600 text-sm">跨領域的第二隻腳。理解 AI 底層邏輯並運用工具處理繁瑣工作，將自身專注於高層次的使用者體驗與系統架構設計。</p>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-indigo-50 p-6 rounded-xl text-center border border-indigo-100">
+                <div class="text-5xl font-bold text-indigo-700 mb-2">π</div>
+                <h4 class="text-lg font-bold text-indigo-900">成為 π 型系統設計者</h4>
+                <p class="text-indigo-800 mt-2 text-sm max-w-xl mx-auto">
+                    頂部的橫槓代表跨領域溝通的「邏輯」。當兩隻腳穩固，你便從「語言使用者」蛻變為「系統設計者」。
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: 相變與世界模型 -->
+        <section id="sec-emergence" class="fade-in max-w-5xl mx-auto mt-4">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 border-b pb-2">02. 科技密碼：相變與世界模型</h2>
+            <p class="text-lg text-gray-600 mb-6">
+                <strong>導讀：</strong> 為什麼 AI 突然展現出高度智慧？這與歌詞中提到的「相變」與「世界模型」有關。
+            </p>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 mb-6">
+                <div class="flex flex-col md:flex-row gap-8 items-center">
+                    <div class="w-full md:w-1/3">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3">跨越臨界點的瞬間</h3>
+                        <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                            歌詞提到：「跨越了那個臨界點，相變在一瞬間」。當數據規模超過閾值，模型會突然展現出<strong>「湧現能力 (Emergence)」</strong>。
+                        </p>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            它不再只是表面上的「文字接龍」，而是在內部建構了理解全局語境的<strong>「世界模型」</strong>。
+                        </p>
+                    </div>
+                    
+                    <div class="w-full md:w-2/3">
+                        <div class="chart-container">
+                            <canvas id="emergenceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: 迭代與平庸 -->
+        <section id="sec-iteration" class="fade-in max-w-5xl mx-auto mt-4">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 border-b pb-2">03. 職場哲學：無情淘汰平庸</h2>
+            <p class="text-lg text-gray-600 mb-6">
+                <strong>導讀：</strong> AI 改變了及格標準。傳統花 80% 心力換 60 分的時代已過，重點在於如何快速迭代。
+            </p>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="baselineChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">及格線已經拉高</h3>
+                        <div id="iteration-text" class="text-gray-600 space-y-4 text-sm leading-relaxed mb-6 h-32">
+                            <p>歌詞教導：及格線已拉高至 80 分。我們必須無情丟掉不完美的初稿，專注於高層次邏輯驗證。</p>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <h4 class="font-bold text-gray-800 text-sm mb-3">模擬迭代過程：</h4>
+                            <div class="flex gap-2">
+                                <button onclick="updateIteration(0)" class="flex-1 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded text-sm transition">傳統模式 (60分)</button>
+                                <button onclick="updateIteration(1)" class="flex-1 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 rounded text-sm transition font-bold">AI 迭代 (80分+)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: 結語 -->
+        <section id="sec-humanity" class="fade-in max-w-4xl mx-auto mt-4 pb-20">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4 border-b pb-2">04. 人文對科技的駕馭</h2>
+            <p class="text-lg text-gray-600 mb-8">
+                <strong>導讀：</strong> 賦予 AI 靈魂的，是人類的語言與思考。
+            </p>
+
+            <div class="bg-slate-900 p-8 md:p-12 rounded-2xl shadow-xl text-center text-white relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+                
+                <h3 class="text-xl md:text-2xl font-bold text-indigo-300 mb-8 tracking-wider">點擊下方詞彙，下達未來的指令</h3>
+                
+                <div class="flex flex-wrap justify-center gap-4 mb-10" id="command-buttons">
+                    <button class="cmd-btn px-5 py-2 rounded-full border border-slate-600 hover:border-indigo-400 transition" data-msg="定義規格">語言</button>
+                    <button class="cmd-btn px-5 py-2 rounded-full border border-slate-600 hover:border-indigo-400 transition" data-msg="創造變革">邏輯</button>
+                    <button class="cmd-btn px-5 py-2 rounded-full border border-slate-600 hover:border-indigo-400 transition" data-msg="跨越界線">語意</button>
+                    <button class="cmd-btn px-5 py-2 rounded-full border border-slate-600 hover:border-indigo-400 transition" data-msg="消除幻覺">對話</button>
+                    <button class="cmd-btn px-5 py-2 rounded-full border border-slate-600 hover:border-indigo-400 transition" data-msg="駕馭算力">思考</button>
+                </div>
+
+                <div class="h-24 flex items-center justify-center">
+                    <p id="display-command" class="text-2xl md:text-4xl font-light tracking-widest text-white transition-all duration-300 opacity-50">
+                        等待指令輸入...
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('section');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        function switchSection(targetId) {
+            navBtns.forEach(btn => {
+                if(btn.dataset.target === targetId) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+
+            sections.forEach(sec => {
+                if(sec.id === targetId) {
+                    sec.classList.add('active');
+                    if(targetId === 'sec-emergence') renderEmergenceChart();
+                    if(targetId === 'sec-iteration') renderBaselineChart();
+                } else {
+                    sec.classList.remove('active');
+                }
+            });
+
+            if(window.innerWidth < 768) sidebar.classList.add('-translate-x-full');
+        }
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                switchSection(e.currentTarget.dataset.target);
+            });
+        });
+
+        // 圖表邏輯
+        let emergenceChartInstance = null;
+        function renderEmergenceChart() {
+            if(emergenceChartInstance) return;
+            const ctx = document.getElementById('emergenceChart').getContext('2d');
+            emergenceChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['1億', '10億', '50億', '100億 (臨界點)', '500億', '千億以上'],
+                    datasets: [{
+                        label: '模型推理能力',
+                        data: [5, 8, 12, 18, 85, 98],
+                        borderColor: '#4338CA',
+                        backgroundColor: 'rgba(67, 56, 202, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: ['#9CA3AF', '#9CA3AF', '#9CA3AF', '#F59E0B', '#4338CA', '#4338CA'],
+                        pointRadius: [4, 4, 4, 8, 5, 5],
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, max: 100 } }
+                }
+            });
+        }
+
+        let baselineChartInstance = null;
+        const bStates = [
+            { labels: ['心力', '成果分數'], data: [80, 60], colors: ['#D1D5DB', '#9CA3AF'], text: "傳統模式：心力投入極大但成果平庸。" },
+            { labels: ['驗證心力', '成果分數'], data: [20, 85], colors: ['#818CF8', '#4F46E5'], text: "AI 迭代：將心力專注於驗證，成果輕鬆破 80 分。" }
+        ];
+
+        function renderBaselineChart() {
+            if(baselineChartInstance) return;
+            const ctx = document.getElementById('baselineChart').getContext('2d');
+            baselineChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: bStates[0].labels,
+                    datasets: [{ data: bStates[0].data, backgroundColor: bStates[0].colors, borderRadius: 6 }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+        }
+
+        window.updateIteration = function(idx) {
+            if(!baselineChartInstance) return;
+            const s = bStates[idx];
+            baselineChartInstance.data.labels = s.labels;
+            baselineChartInstance.data.datasets[0].data = s.data;
+            baselineChartInstance.data.datasets[0].backgroundColor = s.colors;
+            baselineChartInstance.update();
+            document.getElementById('iteration-text').innerHTML = `<p>${s.text}</p>`;
+        };
+
+        const cmdBtns = document.querySelectorAll('.cmd-btn');
+        const displayCmd = document.getElementById('display-command');
+        cmdBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                cmdBtns.forEach(b => b.classList.remove('bg-indigo-600', 'text-white'));
+                e.currentTarget.classList.add('bg-indigo-600', 'text-white');
+                displayCmd.innerHTML = `用 <span class="text-indigo-400 font-bold">${e.currentTarget.innerText}</span> ${e.currentTarget.dataset.msg}`;
+            });
+        });
+    </script>
+</body>
+</html>
